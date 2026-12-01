@@ -2718,6 +2718,8 @@ namespace com.ivy.sdk
         [DllImport("__Internal")]
         private static extern void startTrackEvent();
         [DllImport("__Internal")]
+        private static extern void enterVariant(string variantId);
+        [DllImport("__Internal")]
         private static extern void pullAbTestConfigs();
         [DllImport("__Internal")]
         private static extern string getAllAbConfigs();
@@ -2752,7 +2754,6 @@ namespace com.ivy.sdk
         private static extern void startListenFoldStateChange();
         [DllImport("__Internal")]
         private static extern void stopListenFoldStateChange();
-
 
 #region 国内接口
         [DllImport("__Internal")]
@@ -2841,8 +2842,12 @@ namespace com.ivy.sdk
 
         public string GetAllAbConfigs()
         {
-
             return getAllAbConfigs();
+        }
+
+        public void EnterVariant(string varid)
+        {
+            enterVariant(varid);
         }
 
         public bool GetAbConfigBoolean(string key, bool defaultValue)
